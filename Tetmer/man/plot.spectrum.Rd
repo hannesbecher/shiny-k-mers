@@ -4,26 +4,93 @@
 \alias{plot.spectrum}
 \title{Plot a k-mer spectrum}
 \usage{
-\method{plot}{spectrum}(x, main, xlab, ylab, ...)
+\method{plot}{spectrum}(
+  x,
+  main,
+  xlab,
+  ylab,
+  fitIndex = NULL,
+  residuals = FALSE,
+  colFit = NULL,
+  colResid = "darkgreen",
+  manualXRange = NULL,
+  ...
+)
 }
 \arguments{
-\item{x}{An object of class spectrum}
+\item{x}{An object of class \code{spectrum}}
 
 \item{main}{(optional) A string passed to \code{plot()}}
 
-\item{xlab}{(optional) A two-element numeric to \code{plot()}}
+\item{xlab}{(optional) A string passed to \code{plot()}}
 
-\item{ylab}{(optional) A two-element numeric passed to \code{plot()}}
+\item{ylab}{(optional) A string passed to \code{plot()}}
 
-\item{...}{other keyword arguments to be passed to \code{plot()}}
+\item{fitIndex}{(optional) Which stored fit, if any, to overlay on the
+plot. \code{NULL} (the default) or \code{1} overlays the first stored
+fit, if one exists. \code{NA} suppresses fit plotting entirely (only
+meaningful when \code{residuals = FALSE}, since residual plotting
+requires a fit, and raises an error otherwise). Any other integer
+overlays the fit at that position in \code{x@fits}, if it exists; a
+warning is issued and no fit is drawn if it does not (again, unless
+\code{residuals} is requested, in which case this is an error since
+there is nothing to show without a fit). When a fit is plotted,
+\code{xlim} and \code{ylim} default to a range based on that fit's
+\code{xrange}, unless overridden via \code{...}. Fit peak positions
+are annotated with dashed vertical lines and \code{1x}, \code{2x},
+etc. labels, matching the Shiny app display. The fit x-range
+boundaries are shown as dashed blue vertical lines and described in
+the legend.}
+
+\item{residuals}{Controls whether residuals (observed minus expected
+count, computed via \code{residuals.spectrum()}) are shown.
+\code{FALSE} (the default) plots only the data (and fit, if any), as
+before. \code{TRUE} replaces the main panel with the residual curve
+for the fit given by \code{fitIndex} -- a diagnostic view for fits
+obtained non-interactively, where there is no app window to inspect
+them in. \code{"overlay"} plots the data and fit as usual, with the
+residual additionally drawn on a secondary y-axis on the right-hand
+side of the plot.}
+
+\item{colFit}{Colour for the fitted curve. Defaults to \code{"red"} for
+automatic fits and \code{"orange"} for manual fits.}
+
+\item{colResid}{Colour for residual curves and the residual axis when
+\code{residuals = TRUE} or \code{residuals = "overlay"}. Defaults to
+\code{"darkgreen"}.}
+
+\item{manualXRange}{Optional numeric vector of length 2 giving the
+multiplicity range to use when plotting a manual fit. If \code{NULL},
+manual fits default to \code{c(5, fit@xrange[2])}, clamped to a valid
+range. Automatic fits ignore this argument and use their stored
+\code{xrange}. This affects only plotting and residual diagnostics;
+it does not modify the stored fit.}
+
+\item{...}{other keyword arguments to be passed to \code{plot()};
+any \code{xlim} or \code{ylim} supplied here takes precedence over
+the defaults derived from the plotted fit}
+}
+\value{
+NULL, invisibly
 }
 \description{
-Uses the plot function to generate a scatter plot of a k-mer spectrum.
+Uses the plot function to generate a scatter plot of a k-mer spectrum,
+optionally overlaying one of its stored model fits and/or the residual
+between the spectrum and that fit.
 }
 \details{
-It may be useful to set \code{log="xy"} or to limit the plotting range using \code{xlims} or \code{ylims}.
+It may be useful to set \code{log="xy"} or to limit the plotting range
+using \code{xlim} or \code{ylim}.
 }
 \examples{
 plot(E030, log="xy")
 plot(E030, xlim=c(0,200), ylim=c(0,10000000))
+fit  <- fitSpectrum(E030, model = "d", kcov = c(40, 80), vf = c(1, 10),
+                     log10theta = c(-4, -1), log10Mbp = c(0, 3),
+                     xrange = c(45, 200))
+spec <- addFit(E030, fit)
+plot(spec)                        # overlays the first (only) fit
+plot(spec, fitIndex = NA)         # spectrum only, no fit overlay
+plot(spec, residuals = TRUE)      # residual-only diagnostic plot
+plot(spec, residuals = "overlay") # data + fit, with residual on secondary axis
 }

@@ -3,3 +3,8 @@
 ^.*\data-raw\*$
 ^\.positai$
 ^\.claude$
+^data-raw$
+^doc$
+^Meta$
+^\.Rhistory$
+(^|/)\.gitignore$

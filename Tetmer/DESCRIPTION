@@ -1,18 +1,37 @@
 Package: Tetmer
 Type: Package
 Title: Fitting Population Parameters to k-mer Spectra
-Version: 2.3.1
-Author: Hannes Becher
-Maintainer: Hannes Becher <hannesbecher@gmail.com>
-Description: A shiny app for fitting population parameters to k-mer spectra generated from whole-genome DNA sequencing data.
+Version: 3.0.1
+Authors@R: c(
+    person("Hannes", "Becher",
+           email = "hannesbecher@gmail.com",
+           role = c("aut", "cre")),
+    person("Rahul", "Dey",
+           role = "ctb"))
+Description: The purpose of 'Tetmer' is to estimate genome parameters from the 
+    k-mer spectra of single-indivdual high-coverage whole-genome sequencing
+    datasets. 'Tetmer' fits population genetic models to k-mer spectra of
+    diploids, triploids, and tetraploids, explicitly accounting for auto or
+    allopolyploidy. It thereby allows uses to estimate
+    heterozygosity, non-repetitive genome size, sub-genome divergence, and
+    variance inflation compared to a mixture of Poissons. The package name
+    drives from 'tetraploid k-mers' as it was originally developed to asses the
+    mode of ploidy in teraploids of unknown origin by Becher et al. (2020)
+    <doi:10.1016/j.xplc.2020.100105>. 'Tetmer' provides both an interactive
+    'shiny' interface and non-interactive functions for scripted analyses.
 License: GPL (>= 3)
-Depends: 
-    R (>= 2.10),
-    shiny
+Depends:
+    R (>= 3.5)
 Imports: graphics, methods, utils, stats
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.2
 Roxygen: list(markdown = TRUE)
-Suggests: rmarkdown, knitr, devtools, testthat
+Suggests:
+    shiny, 
+    rmarkdown,
+    knitr,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
+RoxygenNote: 7.3.3

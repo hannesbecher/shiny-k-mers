@@ -9,7 +9,7 @@ A \code{spectrum} object containing a name and data frame:
 \describe{
 \item{\code{name}}{The name 'E. arctica, E028'}
 \item{\code{k}}{The k-mer length of 27}
-\item{\code{data}}{A dataframe with coulmns \describe{
+\item{\code{data}}{A dataframe with columns \describe{
 \item{\code{mult}}{K-mer multiplicity}
 \item{\code{count}}{The number of different k-mer at a given multiplicity}
 }
@@ -17,7 +17,7 @@ A \code{spectrum} object containing a name and data frame:
 }
 }
 \source{
-Becher et al. (2020) \url{https://doi.org/10.1016/j.xplc.2020.100105}
+Becher et al. (2020) \doi{10.1016/j.xplc.2020.100105}
 }
 \usage{
 E028
