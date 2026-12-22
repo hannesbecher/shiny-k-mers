@@ -29,11 +29,9 @@ New code may prefer calling \code{plot()} directly with
 (data and fit, with the residual on a secondary axis).
 }
 \examples{
-\dontrun{
 fit  <- fitSpectrum(E030, model = "d", kcov = c(40, 80), vf = c(1, 10),
                      log10theta = c(-4, -1), log10Mbp = c(0, 3),
                      xrange = c(45, 200))
 spec <- addFit(E030, fit)
 diagPlot(spec)
-}
 }

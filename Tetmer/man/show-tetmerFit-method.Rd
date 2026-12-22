@@ -9,6 +9,9 @@
 \arguments{
 \item{object}{A \code{tetmerFit} object}
 }
+\value{
+No return value, called for side effects
+}
 \description{
 Show method for tetmerFit objects
 }

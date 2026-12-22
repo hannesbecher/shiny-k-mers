@@ -49,7 +49,6 @@ Generates a synthetic \code{spectrum} object representing the expected
 k-mer counts under one of Tetmer's models.
 }
 \examples{
-\dontrun{
 fit <- fitSpectrum(E030, model = "d", kcov = c(5, 100), vf = c(1, 30),
                    log10theta = c(-3, 0), log10Mbp = c(0, 3),
                    xrange = c(45, 200),
@@ -59,5 +58,4 @@ expectedSpectrum("d",
                  par = c(cov = 30, vf = 1.5, theta = 0.04, haplSize = 200),
                  xrange = c(10, 80),
                  k = 21)
-}
 }

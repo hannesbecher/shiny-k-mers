@@ -19,7 +19,5 @@ Shiny interface for the current R session. Call this before
 \code{tetmer()} to customise the parameter ranges for your data.
 }
 \examples{
-\dontrun{
 setSliderRanges(list(kcovMax = 500, ymax = 3))
-}
 }

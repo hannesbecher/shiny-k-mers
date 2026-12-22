@@ -56,6 +56,7 @@ setClass("spectrum", slots = list(
 #' Show method for spectrum objects
 #'
 #' @param object A \code{spectrum} object
+#' @return No return value, called for side effects
 #' @export
 #' @importFrom methods show
 setMethod("show", "spectrum", function(object){
@@ -86,6 +87,7 @@ setMethod("show", "spectrum", function(object){
 #' Show method for tetmerFit objects
 #'
 #' @param object A \code{tetmerFit} object
+#' @return No return value, called for side effects
 #' @export
 setMethod("show", "tetmerFit", function(object){
   cat("Tetmer fit result:\n")
@@ -305,12 +307,12 @@ write.spectrum <- function(x, file, ...){
 #' @importFrom methods new .hasSlot
 #' @importFrom utils read.table
 #' @examples
-#' \dontrun{testdf <- data.frame(mult=1:100, count = 100:1)}
-#' \dontrun{tf <- tempfile()}
-#' \dontrun{write.table(testdf, tf)}
-#' \dontrun{sp <- read.spectrum(tf, nam = "Test spectrum")}
-#' \dontrun{unlink(tf)}
-#' \dontrun{plot(sp)}
+#' testdf <- data.frame(mult=1:100, count = 100:1)
+#' tf <- tempfile()
+#' write.table(testdf, tf)
+#' sp <- read.spectrum(tf, nam = "Test spectrum")
+#' unlink(tf)
+#' plot(sp)
 read.spectrum <- function(f,
                           nam="MySpectrum",
                           k=0,
@@ -862,13 +864,11 @@ plot.spectrum <- function(x,
 #' @return NULL, invisibly
 #' @export
 #' @examples
-#' \dontrun{
 #' fit  <- fitSpectrum(E030, model = "d", kcov = c(40, 80), vf = c(1, 10),
 #'                      log10theta = c(-4, -1), log10Mbp = c(0, 3),
 #'                      xrange = c(45, 200))
 #' spec <- addFit(E030, fit)
 #' diagPlot(spec)
-#' }
 diagPlot <- function(x, fitIndex = 1, ...){
   plot(x, fitIndex = fitIndex, residuals = TRUE, ...)
 }
@@ -898,14 +898,12 @@ diagPlot <- function(x, fitIndex = 1, ...){
 #'   k-mer count), named by multiplicity.
 #' @export
 #' @examples
-#' \dontrun{
 #' fit  <- fitSpectrum(E030, model = "d", kcov = c(40, 80), vf = c(1, 10),
 #'                      log10theta = c(-4, -1), log10Mbp = c(0, 3),
 #'                      xrange = c(45, 200))
 #' spec <- addFit(E030, fit)
 #' residuals(spec)
 #' residuals(spec, xrange = c(45, 300))
-#' }
 residuals.spectrum <- function(object, fitIndex = 1, xrange = NULL, ...){
   fit <- getStoredFit(object, fitIndex, caller = "residuals.spectrum",
                       requireFit = TRUE)
@@ -949,7 +947,6 @@ residuals.spectrum <- function(object, fitIndex = 1, xrange = NULL, ...){
 #' @importFrom methods setGeneric
 #'
 #' @examples
-#' \dontrun{
 #' fit <- fitSpectrum(E030, model = "d", kcov = c(5, 100), vf = c(1, 30),
 #'                    log10theta = c(-3, 0), log10Mbp = c(0, 3),
 #'                    xrange = c(45, 200),
@@ -959,7 +956,6 @@ residuals.spectrum <- function(object, fitIndex = 1, xrange = NULL, ...){
 #'                  par = c(cov = 30, vf = 1.5, theta = 0.04, haplSize = 200),
 #'                  xrange = c(10, 80),
 #'                  k = 21)
-#' }
 setGeneric("expectedSpectrum", function(object, ...) standardGeneric("expectedSpectrum"))
 
 #' @rdname expectedSpectrum
@@ -1552,7 +1548,6 @@ makeFitRecord <- function(input, optimised = NULL, k){
 #'
 #' @export
 #' @examples
-#' \dontrun{
 #' fit <- fitSpectrum(E030,
 #'                   model  = "d",
 #'                   kcov   = c(5, 100),
@@ -1563,7 +1558,7 @@ makeFitRecord <- function(input, optimised = NULL, k){
 #' fit
 #' spec <- addFit(E030, fit)
 #' write.spectrum(spec, "E030_fitted.txt")
-#' }
+#' unlink("E030_fitted.txt")
 fitSpectrum <- function(spec,
                         model,
                         kcov,
@@ -2453,9 +2448,7 @@ sliderRanges <- function(){
 #' @return NULL, invisibly
 #' @export
 #' @examples
-#' \dontrun{
 #' setSliderRanges(list(kcovMax = 500, ymax = 3))
-#' }
 setSliderRanges <- function(x){
   options(Tetmer.sliderRanges = normaliseSliderRanges(x))
   invisible(NULL)

@@ -33,10 +33,10 @@ restore the spectrum name, k-mer length, and any stored \code{tetmerFit}
 objects.
 }
 \examples{
-\dontrun{testdf <- data.frame(mult=1:100, count = 100:1)}
-\dontrun{tf <- tempfile()}
-\dontrun{write.table(testdf, tf)}
-\dontrun{sp <- read.spectrum(tf, nam = "Test spectrum")}
-\dontrun{unlink(tf)}
-\dontrun{plot(sp)}
+testdf <- data.frame(mult=1:100, count = 100:1)
+tf <- tempfile()
+write.table(testdf, tf)
+sp <- read.spectrum(tf, nam = "Test spectrum")
+unlink(tf)
+plot(sp)
 }

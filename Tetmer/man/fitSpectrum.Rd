@@ -71,7 +71,6 @@ the fit to the original spectrum, then \code{write.spectrum()} to save
 or \code{plot()} to visualize the result.
 }
 \examples{
-\dontrun{
 fit <- fitSpectrum(E030,
                   model  = "d",
                   kcov   = c(5, 100),
@@ -82,7 +81,7 @@ fit <- fitSpectrum(E030,
 fit
 spec <- addFit(E030, fit)
 write.spectrum(spec, "E030_fitted.txt")
-}
+unlink("E030_fitted.txt")
 }
 \seealso{
 \code{\link{tetmer}}, \code{\link{addFit}},
